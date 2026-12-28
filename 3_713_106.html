@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ใบงานเรียนด้วยตนเอง บทที่ 3 | รายวิชา 713 106 มหาวิทยาลัยศิลปากร</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-soft: #f1efe9;
+      --border: #dfdCD3;
+      --border-strong: #c8c3b7;
+      --text: #1f2421;
+      --text-muted: #555e58;
+      --primary: #1f4d3a;
+      --primary-hover: #173a2c;
+      --primary-soft: #e8f2ed;
+      --accent: #a65214;
+      --accent-soft: #fdf3e7;
+      --danger: #a62626;
+      --danger-soft: #fdecec;
+      --success: #1b6b46;
+      --success-soft: #e7f6ee;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(25, 35, 30, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Header & Progress */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .course-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.01em;
+    }
+
+    .deadline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #f2d5b3;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Step Nav Pills */
+    .step-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+    }
+    .step-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .step-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .step-btn.done {
+      border-color: #b7d9c7;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .step-btn.active.done {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .step-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .step-btn.active .step-dot {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.32;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+    .step-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form Controls (16px floor for iOS no-zoom) */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.12);
+    }
+
+    textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Choice Cards (Crop / Device selector) */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: var(--primary);
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .choice-card strong {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Accordion Evidence Cards */
+    .evidence-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .evidence-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      min-height: 52px;
+    }
+
+    .evidence-trigger .chev {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      color: var(--primary);
+    }
+
+    .evidence-item.open .evidence-trigger .chev {
+      transform: rotate(180deg);
+    }
+
+    .evidence-body {
+      display: none;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 15.5px;
+    }
+
+    .evidence-item.open .evidence-body {
+      display: block;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .stat-cap {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cite-note {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--primary);
+      padding-left: 10px;
+      margin-top: 10px;
+    }
+
+    /* Platform Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      min-width: 520px;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Matching */
+    .match-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfcfa;
+    }
+
+    .match-scenario {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 15.5px;
+    }
+
+    .match-feedback {
+      margin-top: 8px;
+      font-size: 14px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .match-feedback.ok {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .match-feedback.err {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Content Calendar Cards */
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfcfa;
+    }
+
+    .day-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* AI Quote Box */
+    .ai-sample-box {
+      background: var(--accent-soft);
+      border: 1px dashed #d8a36c;
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .ai-sample-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* Quiz Styling */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+      min-height: 46px;
+    }
+
+    .quiz-opt:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt input[type="radio"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .quiz-explain {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .quiz-explain.show {
+      display: block;
+    }
+
+    /* Score Banner */
+    .score-banner {
+      display: none;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      background: var(--primary-soft);
+      border: 1.5px solid #a9d0bd;
+    }
+
+    .score-banner.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .verify-code {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #8c440f;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      border-color: #ebc2c2;
+      font-size: 14px;
+      min-height: 38px;
+      padding: 6px 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: #ffffff;
+      font-size: 15px;
+    }
+
+    .status-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-pill.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-pill.pending {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Device PDF Guide Tabs */
+    .guide-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .guide-tab {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .guide-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .guide-panel {
+      display: none;
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+
+    .guide-panel.active {
+      display: block;
+    }
+
+    .guide-panel ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .guide-panel li {
+      margin-bottom: 5px;
+    }
+
+    /* Filename Copy Bar */
+    .filename-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .filename-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--primary);
+      word-break: break-all;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2421;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 22, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box.wide {
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Print Sheet (Hidden on screen unless previewed, shown on print) */
+    #print-sheet {
+      display: none;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .ps-doc {
+      font-family: 'Sarabun', sans-serif;
+      color: #111111;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .ps-header {
+      border-bottom: 2px solid #111111;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .ps-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .ps-sub {
+      font-size: 12.5px;
+      color: #333333;
+      margin: 2px 0 0;
+    }
+
+    .ps-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+
+    .ps-meta-table td {
+      border: 1px solid #333333;
+      padding: 5px 8px;
+      vertical-align: top;
+    }
+
+    .ps-sec {
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-sec-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      background: #efefef;
+      border: 1px solid #333333;
+      padding: 4px 8px;
+      margin: 0 0 6px;
+    }
+
+    .ps-answer-box {
+      border: 1px solid #555555;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 36px;
+      font-size: 13.5px;
+    }
+
+    .ps-quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      font-size: 12.5px;
+      margin-top: 6px;
+    }
+
+    .ps-quiz-cell {
+      border: 1px solid #555555;
+      padding: 3px 6px;
+      text-align: center;
+    }
+
+    .ps-cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .ps-cal-table th,
+    .ps-cal-table td {
+      border: 1px solid #333333;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ps-cal-table th {
+      background: #efefef;
+    }
+
+    .ps-grade-box {
+      border: 1.5px solid #111111;
+      padding: 8px 10px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ps-ref {
+      font-size: 11.5px;
+      color: #333333;
+      margin-top: 8px;
+      border-top: 1px solid #999999;
+      padding-top: 6px;
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .footer-bar {
+      max-width: 860px;
+      margin: 12px auto 0;
+      padding: 14px 16px 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Print Media Query (Strict A4, monochrome, zero blank pages) */
+    @page {
+      size: A4 portrait;
+      margin: 13mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      #app-shell,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      #print-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 21px; }
+      .card { padding: 16px; }
+      .btn-row .btn { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Sticky Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-row">
+          <div class="course-tag">713 106 | บทที่ 3 ใบงานเรียนด้วยตนเอง (งานเดี่ยว)</div>
+          <div class="deadline-pill" id="deadline-badge">ส่งภายใน อ. 29 ธ.ค. 69 เวลา 12.00 น.</div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-label" id="progress-label">ความคืบหน้า 0%</div>
+        </div>
+        <nav class="step-nav" aria-label="ขั้นตอนการทำใบงาน">
+          <button type="button" class="step-btn active" data-step="1"><span class="step-dot">1</span> ข้อมูลผู้เรียน</button>
+          <button type="button" class="step-btn" data-step="2"><span class="step-dot">2</span> งัดแงะบทที่ 3</button>
+          <button type="button" class="step-btn" data-step="3"><span class="step-dot">3</span> ใบงานคิดเอง (5)</button>
+          <button type="button" class="step-btn" data-step="4"><span class="step-dot">4</span> แบบทดสอบ (5)</button>
+          <button type="button" class="step-btn" data-step="5"><span class="step-dot">5</span> พิมพ์ PDF และส่ง</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-eyebrow">รายวิชา 713 106 (713106-167) คอมพิวเตอร์และเทคโนโลยีสารสนเทศเพื่อการสื่อสารทางการเกษตร • กลุ่ม 1101</div>
+        <h1>บทที่ 3 การสื่อสารทางอินเทอร์เน็ตเพื่อการตลาดสินค้าเกษตร</h1>
+        <p class="hero-sub">ใบงานเรียนรู้ด้วยตนเองช่วงวันหยุด อ่านข้อมูลจริงจากเอกสารประกอบการสอนและวารสารวิชาการ ฝึกคิดวิเคราะห์ให้เป็นภาษาของตัวเอง ทำแบบทดสอบวัดความเข้าใจ แล้วบันทึกเป็น PDF ส่งเข้า Google Form ได้ทันทีจากมือถือ iPad หรือคอมพิวเตอร์</p>
+        <div class="hero-meta">
+          <div class="meta-item"><strong>รูปแบบและคะแนน</strong>งานเดี่ยว • เต็ม 10 คะแนน (ใบงาน 5 + แบบทดสอบ 5)</div>
+          <div class="meta-item"><strong>กำหนดส่ง</strong>วันอังคารที่ 29 ธันวาคม 2569 เวลา 12.00 น.</div>
+          <div class="meta-item"><strong>ระบบบันทึกอัตโนมัติ</strong>ข้อมูลที่พิมพ์จะถูกเก็บไว้ในเครื่องนี้ ไม่หายเมื่อสลับหน้าจอ</div>
+        </div>
+      </section>
+
+      <!-- STEP 1: Student Info -->
+      <section class="step-panel active" id="step-1">
+        <div class="card">
+          <h2 class="card-title">ขั้นตอนที่ 1: ลงชื่อผู้เรียนและเลือกสินค้าเกษตรโจทย์</h2>
+          <p class="card-desc">กรอกข้อมูลให้ครบถ้วนเพื่อนำไปแสดงบนหัวใบงานตอนพิมพ์เป็น PDF ส่งอาจารย์</p>
+
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label" for="student-id">รหัสนักศึกษา (9 หลัก) *</label>
+              <input type="text" id="student-id" inputmode="numeric" maxlength="12" placeholder="เช่น 691110XXX" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="student-name">คำนำหน้า ชื่อ – นามสกุล *</label>
+              <input type="text" id="student-name" placeholder="เช่น นางสาวสมหญิง ใจดี" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">อุปกรณ์ที่ใช้อยู่ตอนนี้</label>
+            <div class="choice-grid" id="device-choices">
+              <button type="button" class="choice-card" data-device="มือถือ (iPhone / Android)">
+                <strong>มือถือ</strong>
+                <span>iPhone หรือ Android</span>
+              </button>
+              <button type="button" class="choice-card" data-device="iPad / แท็บเล็ต">
+                <strong>iPad / แท็บเล็ต</strong>
+                <span>หน้าจอสัมผัสขนาดกลาง</span>
+              </button>
+              <button type="button" class="choice-card" data-device="คอมพิวเตอร์ / โน้ตบุ๊ก">
+                <strong>คอมพิวเตอร์ / โน้ตบุ๊ก</strong>
+                <span>Windows หรือ Mac</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">เลือกสินค้าเกษตร 1 ชนิดที่จะใช้คิดแผนการตลาดในใบงานนี้ *</label>
+            <span class="field-hint">อ้างอิงสินค้าเกษตรเด่นจังหวัดเพชรบุรีจากเอกสารบทที่ 3 (หน้า 15) หรือเลือกสินค้าเกษตรจากบ้านเกิดของนักศึกษาเองก็ได้</span>
+            <div class="choice-grid" id="crop-choices">
+              <button type="button" class="choice-card" data-crop="ชมพู่เพชรสายรุ้ง (จ.เพชรบุรี)">
+                <strong>ชมพู่เพชรสายรุ้ง</strong>
+                <span>ผลไม้ GI เด่นของเพชรบุรี</span>
+              </button>
+              <button type="button" class="choice-card" data-crop="ตาลโตนดและน้ำตาลโตนดแท้ (จ.เพชรบุรี)">
+                <strong>ตาลโตนด / น้ำตาลโตนด</strong>
+                <span>อัตลักษณ์ชุมชนและแปรรูป</span>
+              </button>
+              <button type="button" class="choice-card" data-crop="มะนาวแป้น (จ.เพชรบุรี)">
+                <strong>มะนาวแป้นเพชรบุรี</strong>
+                <span>พืชเศรษฐกิจและขายสดส่งตรง</span>
+              </button>
+              <button type="button" class="choice-card" data-crop="custom">
+                <strong>สินค้าเกษตรบ้านเกิด</strong>
+                <span>ระบุสินค้าจริงจากบ้านตัวเอง</span>
+              </button>
+            </div>
+            <div id="custom-crop-wrap" style="display:none; margin-top:10px;">
+              <input type="text" id="custom-crop-input" placeholder="ระบุชื่อสินค้าเกษตรและจังหวัด เช่น ทุเรียนป่าละอู (ประจวบคีรีขันธ์)" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <span style="font-size:13.5px; color:var(--text-muted);">กรอกเสร็จแล้วกดไปสถานีถัดไปได้เลย</span>
+            <button type="button" class="btn btn-primary" data-goto="2">ถัดไป: งัดแงะเนื้อหาบทที่ 3 &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Deep Dive from Textbook + Journals + Interactive Matching -->
+      <section class="step-panel" id="step-2">
+        <div class="card">
+          <h2 class="card-title">ขั้นตอนที่ 2: งัดแงะเนื้อหาจริงจากบทที่ 3 และวารสารวิชาการ</h2>
+          <p class="card-desc">กดเปิดอ่านทีละหัวข้อ (ใช้เวลาอ่านประมาณ 5 นาที) ข้อมูลและตัวเลขทั้งหมดดึงจากเอกสารประกอบการสอนหน้า 13–15 และวารสารจริงประจำรายวิชา เพื่อใช้ตอบใบงานและแบบทดสอบ</p>
+
+          <!-- Evidence 1 -->
+          <div class="evidence-item open">
+            <button type="button" class="evidence-trigger" aria-expanded="true">
+              <span>1. สื่อสังคมออนไลน์เปลี่ยนบทบาทเกษตรกรไทยอย่างไร?</span>
+              <span class="chev">&#9662;</span>
+            </button>
+            <div class="evidence-body">
+              <p style="margin-top:0;">เดิมเกษตรกรต้องพึ่งพาพ่อค้าคนกลางเป็นหลักและรับข้อมูลแบบทางเดียว (One-way) แต่สื่อสังคมออนไลน์อย่าง <strong>Facebook, YouTube, LINE และ TikTok</strong> ช่วยให้เกษตรกรขายตรงถึงผู้บริโภค ลดช่องว่างข้อมูล และเกิดการสื่อสารสองทางแบบแนวราบ (Horizontal / Peer-to-peer) จนกลายเป็น <strong>“ระบบนิเวศแห่งการเรียนรู้” (Learning Ecosystem)</strong> ที่เปลี่ยนประสบการณ์ส่วนตัว (Tacit Knowledge) ให้ถ่ายทอดเป็นคลิปและโพสต์ที่คนอื่นเรียนรู้ตามได้ (Explicit Knowledge)</p>
+              <div class="stat-row">
+                <div class="stat-box">
+                  <div class="stat-num">57,000+ ราย</div>
+                  <div class="stat-cap">เกษตรกรไทยที่ใช้เกษตรอัจฉริยะ (ผลผลิตเพิ่ม 15–25%, ต้นทุนลด 20–30%)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">2–3 เท่า</div>
+                  <div class="stat-cap">มูลค่าเพิ่มของกาแฟ “อาข่า อาม่า” จากการเล่าเรื่อง (Storytelling) ยอดขายออนไลน์โต 20%/ปี</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">ลดน้ำ 40%</div>
+                  <div class="stat-cap">กรณี “ไร่รื่นรมย์” จ.เชียงราย ใช้ IoT ลดใช้น้ำจาก 1,500 เหลือ 900 ลิตร/ไร่ ผลผลิตเพิ่ม 25%</div>
+                </div>
+              </div>
+              <div class="cite-note"><strong>จุดที่ต้องระวังจากงานวิจัย:</strong> เกษตรกรสูงอายุมากกว่าร้อยละ 60 ยังไม่สามารถใช้ระบบออนไลน์บริหารฟาร์มได้เต็มที่ และยังมีปัญหาช่องว่างทางดิจิทัล (Digital Divide) กับความน่าเชื่อถือของข้อมูล (เมธิกา เมฆฉาย และคณะ, 2568; รัศมี สีตลวรางค์ และคณะ, 2569)</div>
+            </div>
+          </div>
+
+          <!-- Evidence 2 -->
+          <div class="evidence-item">
+            <button type="button" class="evidence-trigger" aria-expanded="false">
+              <span>2. ทำไมเกษตรกรบางคนยอมรับสื่อออนไลน์ แต่บางคนยังไม่ใช้? (TAM &amp; Rogers)</span>
+              <span class="chev">&#9662;</span>
+            </button>
+            <div class="evidence-body">
+              <p style="margin-top:0;">เอกสารบทที่ 3 (หน้า 14) อ้างอิง 2 ทฤษฎีหลักที่นักส่งเสริมการเกษตรต้องเข้าใจก่อนไปชวนเกษตรกรทำตลาดออนไลน์:</p>
+              <ul style="margin:6px 0 12px; padding-left:20px;">
+                <li><strong>แบบจำลอง TAM (Davis, 1989):</strong> คนจะตั้งใจใช้งานเทคโนโลยีเมื่อเห็น 2 อย่างชัดๆ คือ <strong>1) การรับรู้ประโยชน์ (Perceived Usefulness)</strong> เช่น ขายผลผลิตได้ราคาดีขึ้น ลดต้นทุน และ <strong>2) การรับรู้ความง่ายในการใช้งาน (Perceived Ease of Use)</strong> เช่น กดทำผ่านมือถือได้ไม่ซับซ้อน</li>
+                <li><strong>การแพร่กระจายนวัตกรรม (Rogers, 2003):</strong> เกษตรกรจะยอมรับเร็วขึ้นเมื่อสื่อนั้นมีความได้เปรียบกว่าวิธีเดิม (Relative advantage) สอดคล้องกับวิถีชีวิต (Compatibility) ไม่ซับซ้อน (Complexity ต่ำ) ทดลองทำได้ (Trialability) และเห็นผลลัพธ์จริงจากเกษตรกรต้นแบบ (Observability)</li>
+              </ul>
+              <div class="stat-row">
+                <div class="stat-box">
+                  <div class="stat-num">4.38 / 5.00</div>
+                  <div class="stat-cap">ระดับการยอมรับ e-Learning ของนักวิชาการส่งเสริมการเกษตร (n = 223) โดย “รับรู้ประโยชน์” สูงสุด (4.42)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">4.45 vs 4.30</div>
+                  <div class="stat-cap">การเรียนจากที่บ้าน/ที่พักได้รับการยอมรับสูงกว่าที่ทำงานอย่างมีนัยสำคัญ (p &lt; .01)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">4.10 / 5.00</div>
+                  <div class="stat-cap">ความพึงพอใจสื่ออินโฟกราฟิก + QR Code “จากต้นสู่ปาก อะราบีกาเขาค้อ” (การจัดวางอ่านง่ายสูงสุด 4.26)</div>
+                </div>
+              </div>
+              <div class="cite-note">อ้างอิง: อภิญญา เย็นสบาย และคณะ (2567); วันฉัตร กันหา และ ภรวลัญช์ มาอยู่ (2567)</div>
+            </div>
+          </div>
+
+          <!-- Evidence 3 -->
+          <div class="evidence-item">
+            <button type="button" class="evidence-trigger" aria-expanded="false">
+              <span>3. ตารางเปรียบเทียบ 4 แพลตฟอร์มการตลาดสินค้าเกษตร (หน้า 14–15)</span>
+              <span class="chev">&#9662;</span>
+            </button>
+            <div class="evidence-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>แพลตฟอร์ม</th>
+                      <th>จุดเด่นสำหรับสินค้าเกษตร</th>
+                      <th>รูปแบบเนื้อหาที่เหมาะสม</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Facebook Page</strong></td>
+                      <td>สร้างความน่าเชื่อถือ บอกเล่าเรื่องราวสวนและมาตรฐาน GAP</td>
+                      <td>ภาพชุดขั้นตอนการปลูก การเก็บเกี่ยว รีวิวลูกค้า และการไลฟ์สด</td>
+                    </tr>
+                    <tr>
+                      <td><strong>LINE Official Account</strong></td>
+                      <td>รักษาฐานลูกค้าเก่า แจ้งรอบเก็บเกี่ยว และรับคำสั่งซื้อซ้ำ</td>
+                      <td>ข้อความบรอดแคสต์แจ้งฤดูกาลผลผลิต และเมนูริชเมนูสั่งซื้อสินค้า</td>
+                    </tr>
+                    <tr>
+                      <td><strong>TikTok / Reels</strong></td>
+                      <td>เข้าถึงผู้บริโภครุ่นใหม่ได้รวดเร็วด้วยคลิปสั้น</td>
+                      <td>วิดีโอสั้น 30–60 วินาที แสดงความสดของผลผลิตและการแพ็กส่งจริง</td>
+                    </tr>
+                    <tr>
+                      <td><strong>YouTube</strong></td>
+                      <td>ให้ความรู้เชิงลึก สร้างภาพลักษณ์ผู้เชี่ยวชาญเฉพาะทาง</td>
+                      <td>คลิปแนะนำสายพันธุ์พืช วิธีแปรรูป และการท่องเที่ยวเชิงเกษตร</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="cite-note"><strong>หลักการใช้ Gemini AI ในบทที่ 3:</strong> ใช้ AI ช่วยวิเคราะห์จุดเด่นสินค้าและร่างปฏิทินเนื้อหา (Content Calendar) ได้ แต่ต้องนำมาปรับแก้ภาษาให้เป็นธรรมชาติและตรงกับข้อเท็จจริงของสวนเสมอ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Interactive Activity -->
+        <div class="card">
+          <h2 class="card-title">มินิกิจกรรมอุ่นเครื่อง: จับคู่โจทย์กับแพลตฟอร์มให้ถูกตัว</h2>
+          <p class="card-desc">ลองวิเคราะห์ 4 สถานการณ์จริงของสวนเกษตร แล้วเลือกแพลตฟอร์มที่ตรงจุดที่สุดตามตารางบทที่ 3</p>
+
+          <div id="matching-container"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" id="btn-check-match">ตรวจคำตอบมินิกิจกรรม</button>
+            <span id="match-summary" style="font-weight:700; color:var(--primary); font-size:15px;"></span>
+          </div>
+
+          <div class="btn-row" style="border-top:1px solid var(--border); padding-top:14px;">
+            <button type="button" class="btn btn-outline" data-goto="1">&larr; ย้อนกลับ</button>
+            <button type="button" class="btn btn-primary" data-goto="3">ถัดไป: ทำใบงานคิดเอง (5 คะแนน) &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Original Thinking Worksheet (5 points) -->
+      <section class="step-panel" id="step-3">
+        <div class="card">
+          <h2 class="card-title">ขั้นตอนที่ 3: ใบงานคิดวิเคราะห์ด้วยตัวเอง (5 คะแนน)</h2>
+          <p class="card-desc">โจทย์อ้างอิงจากสินค้าเกษตรที่เลือกไว้: <strong id="active-crop-label" style="color:var(--primary);">ยังไม่ได้เลือกสินค้า</strong> (เขียนด้วยภาษาของตัวเองแบบเข้าใจง่าย ตรงความจริงของสวน)</p>
+
+          <!-- Task 1: TAM Analysis -->
+          <div class="field" style="padding-bottom:16px; border-bottom:1px solid var(--border);">
+            <label class="field-label" for="ws-tam-pu">ข้อ 1. ถ้าต้องไปชวนเกษตรกรเจ้าประจำให้ลองขาย "<span class="crop-inline">สินค้านี้</span>" ทางออนไลน์ตามแนวคิด TAM (2 คะแนน)</label>
+            <span class="field-hint">1.1 <strong>การรับรู้ประโยชน์ (Perceived Usefulness):</strong> คุณจะยกตัวอย่างผลลัพธ์ที่จับต้องได้เรื่องอะไร เพื่อให้เกษตรกรเห็นว่าขายออนไลน์แล้วคุ้มจริง?</span>
+            <textarea id="ws-tam-pu" placeholder="เช่น ยกตัวอย่างราคาขายส่งหน้าสวนเทียบกับขายตรงถึงคนซื้อ หรือเล่ากรณีศึกษาที่เพิ่มรายได้ได้จริง..."></textarea>
+            <div class="char-counter" id="cnt-tam-pu">0 ตัวอักษร</div>
+
+            <span class="field-hint" style="margin-top:10px;">1.2 <strong>การรับรู้ความง่าย (Perceived Ease of Use):</strong> เกษตรกรบางท่านอายุมากและกลัวกดผิด (จากงานวิจัยพบว่ากลุ่มผู้สูงอายุกว่า 60% ยังติดขัด) คุณจะเริ่มสอนจากขั้นตอนไหนที่ทำได้ง่ายที่สุดบนมือถือ?</span>
+            <textarea id="ws-tam-peou" placeholder="เช่น เริ่มจากการถ่ายรูปผลผลิตด้วยแสงธรรมชาติแล้วส่งใน LINE กลุ่มลูกค้าเดิมก่อน ยังไม่ต้องเปิดหน้าร้านซับซ้อน..."></textarea>
+            <div class="char-counter" id="cnt-tam-peou">0 ตัวอักษร</div>
+          </div>
+
+          <!-- Task 2: 3-Day Content Calendar -->
+          <div class="field" style="padding:14px 0 16px; border-bottom:1px solid var(--border);">
+            <label class="field-label">ข้อ 2. วางแผนปฏิทินเนื้อหา 3 วัน (Content Calendar) สำหรับ "<span class="crop-inline">สินค้านี้</span>" (1.5 คะแนน)</label>
+            <span class="field-hint">เลือกใช้แพลตฟอร์มให้หลากหลายอย่างน้อย 2 แพลตฟอร์ม โดยระบุแก่นเรื่องจริงที่จะเล่าให้ลูกค้าเชื่อใจ</span>
+
+            <div class="day-card">
+              <div class="day-badge">วันที่ 1 — เปิดตัวสวน / สร้างความน่าเชื่อถือ</div>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="cal-p1" style="font-size:14px;">แพลตฟอร์ม</label>
+                  <select id="cal-p1">
+                    <option value="">-- เลือกแพลตฟอร์ม --</option>
+                    <option value="Facebook Page">Facebook Page</option>
+                    <option value="LINE Official Account">LINE Official Account</option>
+                    <option value="TikTok / Reels">TikTok / Reels</option>
+                    <option value="YouTube">YouTube</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="cal-f1" style="font-size:14px;">รูปแบบสื่อ</label>
+                  <input type="text" id="cal-f1" placeholder="เช่น ภาพชุด 5 ภาพ / คลิปสั้น 45 วินาที" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cal-t1" style="font-size:14px;">แก่นเรื่องที่จะสื่อสาร</label>
+                <input type="text" id="cal-t1" placeholder="เช่น พาชมต้นและการห่อผลแบบปลอดสาร พร้อมใบรับรอง GAP ของสวน" />
+              </div>
+            </div>
+
+            <div class="day-card">
+              <div class="day-badge">วันที่ 2 — โชว์ความสด / กระตุ้นความอยากลอง</div>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="cal-p2" style="font-size:14px;">แพลตฟอร์ม</label>
+                  <select id="cal-p2">
+                    <option value="">-- เลือกแพลตฟอร์ม --</option>
+                    <option value="Facebook Page">Facebook Page</option>
+                    <option value="LINE Official Account">LINE Official Account</option>
+                    <option value="TikTok / Reels">TikTok / Reels</option>
+                    <option value="YouTube">YouTube</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="cal-f2" style="font-size:14px;">รูปแบบสื่อ</label>
+                  <input type="text" id="cal-f2" placeholder="เช่น คลิปสั้น 30 วินาทีตอนตัดสดและแพ็กกล่อง" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cal-t2" style="font-size:14px;">แก่นเรื่องที่จะสื่อสาร</label>
+                <input type="text" id="cal-t2" placeholder="เช่น เก็บตอนเช้า ผ่าชิมให้เห็นเนื้อจริง พร้อมวิธีกันกระแทกก่อนส่งขนส่ง" />
+              </div>
+            </div>
+
+            <div class="day-card">
+              <div class="day-badge">วันที่ 3 — ปิดการขาย / รักษาฐานลูกค้าประจำ</div>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="cal-p3" style="font-size:14px;">แพลตฟอร์ม</label>
+                  <select id="cal-p3">
+                    <option value="">-- เลือกแพลตฟอร์ม --</option>
+                    <option value="Facebook Page">Facebook Page</option>
+                    <option value="LINE Official Account">LINE Official Account</option>
+                    <option value="TikTok / Reels">TikTok / Reels</option>
+                    <option value="YouTube">YouTube</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="cal-f3" style="font-size:14px;">รูปแบบสื่อ</label>
+                  <input type="text" id="cal-f3" placeholder="เช่น ข้อความบรอดแคสต์ + เมนูสั่งจอง / อินโฟกราฟิก QR Code" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cal-t3" style="font-size:14px;">แก่นเรื่องที่จะสื่อสาร</label>
+                <input type="text" id="cal-t3" placeholder="เช่น แจ้งรอบเก็บเกี่ยวก่อนปีใหม่ ระบุราคาและวันจัดส่งชัดเจน" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Task 3: Humanize AI Text + Digital Risk -->
+          <div class="field" style="padding-top:14px;">
+            <label class="field-label" for="ws-rewrite">ข้อ 3. เกลาภาษา AI ให้เป็นภาษาคนขายจริง + ระบุข้อควรระวัง (1.5 คะแนน)</label>
+            <div class="ai-sample-box">
+              <div class="ai-sample-label">ข้อความร่างจาก AI ที่ยังดูแข็งและโฆษณาเกินจริง:</div>
+              “สัมผัสประสบการณ์สุดพรีเมียมแห่งรสชาติธรรมชาติอันไร้ที่ติ! ผลผลิตเกษตรเกรดเอระดับโลกที่รังสรรค์ด้วยนวัตกรรมล้ำสมัย ยกระดับคุณภาพชีวิตของคุณให้เหนือระดับยิ่งกว่าที่เคย สั่งซื้อเลยวันนี้เพื่อความคุ้มค่าที่ไม่อาจปฏิเสธได้!”
+            </div>
+            <span class="field-hint">3.1 เขียนข้อความโพสต์ขาย "<span class="crop-inline">สินค้านี้</span>" ใหม่ 2–4 บรรทัด ให้ฟังดูจริงใจ เป็นภาษาชาวสวนที่ลูกค้าอ่านแล้วเชื่อถือ (บอกข้อมูลจริง เช่น รอบเก็บ จุดเด่นรสชาติ วิธีสั่ง)</span>
+            <textarea id="ws-rewrite" placeholder="เขียนข้อความโพสต์ขายฉบับปรับแก้ของนักศึกษาเอง..."></textarea>
+            <div class="char-counter" id="cnt-rewrite">0 ตัวอักษร</div>
+
+            <span class="field-hint" style="margin-top:10px;">3.2 จากวารสารที่อ่าน ระบุ <strong>1 ข้อจำกัดหรือความเสี่ยง</strong> ในการสื่อสารการตลาดเกษตรออนไลน์ที่ต้องระวัง (เช่น ความน่าเชื่อถือของข้อมูล ช่องว่างดิจิทัล หรือการโฆษณาเกินจริง) พร้อมวิธีป้องกันสั้นๆ</span>
+            <textarea id="ws-risk" style="min-height:84px;" placeholder="ระบุความเสี่ยง 1 ข้อ พร้อมวิธีรับมือที่ทำได้จริง..."></textarea>
+            <div class="char-counter" id="cnt-risk">0 ตัวอักษร</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" data-goto="2">&larr; ย้อนกลับ</button>
+            <button type="button" class="btn btn-primary" data-goto="4">ถัดไป: ทำแบบทดสอบเก็บคะแนน (5 คะแนน) &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: Quiz (10 items = 5 points) -->
+      <section class="step-panel" id="step-4">
+        <div class="card">
+          <h2 class="card-title">ขั้นตอนที่ 4: แบบทดสอบวัดความเข้าใจ บทที่ 3 (10 ข้อ = 5 คะแนน)</h2>
+          <p class="card-desc">คำถามทั้งหมดออกตรงจากเอกสารประกอบการสอนบทที่ 3 และวารสารวิชาการ 4 ฉบับในรายวิชา ตอบให้ครบทั้ง 10 ข้อแล้วกด <strong>“ตรวจคะแนนแบบทดสอบ”</strong> เพื่อรับรหัสยืนยันผลสอบสำหรับแนบในใบงาน PDF</p>
+
+          <div class="score-banner" id="quiz-score-banner">
+            <div class="score-big" id="quiz-score-text">0 / 10 ข้อ (0.0 / 5 คะแนน)</div>
+            <div id="quiz-score-meta" style="font-size:14px; color:var(--text-muted); margin-top:2px;"></div>
+            <div>รหัสยืนยันผลสอบ: <span class="verify-code" id="quiz-verify-code">-</span></div>
+          </div>
+
+          <div id="quiz-container"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-submit-quiz">ตรวจคะแนนแบบทดสอบ</button>
+            <button type="button" class="btn btn-outline" id="btn-retry-quiz" style="display:none;">ทำแบบทดสอบใหม่อีกรอบ</button>
+          </div>
+
+          <div class="btn-row" style="border-top:1px solid var(--border); padding-top:14px;">
+            <button type="button" class="btn btn-outline" data-goto="3">&larr; ย้อนกลับไปแก้ใบงาน</button>
+            <button type="button" class="btn btn-primary" data-goto="5">ถัดไป: พิมพ์ PDF และส่งงาน &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: Checklist, Print PDF & Submit Google Form -->
+      <section class="step-panel" id="step-5">
+        <div class="card">
+          <h2 class="card-title">ขั้นตอนที่ 5: ตรวจสอบความครบถ้วน บันทึก PDF และส่งเข้า Google Form</h2>
+          <p class="card-desc">เช็กรายการด้านล่างให้ครบสีเขียว จากนั้นกดบันทึกเป็น PDF แล้วอัปโหลดไฟล์เข้า Google Form ของอาจารย์ภายใน <strong>วันอังคารที่ 29 ธันวาคม 2569 เวลา 12.00 น.</strong></p>
+
+          <div id="readiness-list"></div>
+
+          <div class="filename-bar">
+            <div>
+              <div style="font-size:12.5px; color:var(--text-muted);">ชื่อไฟล์ PDF แนะนำสำหรับอัปโหลดส่งงาน:</div>
+              <div class="filename-code" id="suggested-filename">713106_บทที่3_รหัสนักศึกษา.pdf</div>
+            </div>
+            <button type="button" class="btn btn-outline" id="btn-copy-filename" style="min-height:38px; padding:6px 12px; font-size:14px;">คัดลอกชื่อไฟล์</button>
+          </div>
+
+          <div class="btn-stack" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="btn-print-pdf">1. พิมพ์ / บันทึกใบงานเป็นไฟล์ PDF (ขนาด A4)</button>
+            <button type="button" class="btn btn-outline" id="btn-preview-print">ดูตัวอย่างหน้ากระดาษ A4 ก่อนบันทึก</button>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoONS9Jss7Ao6fQ2od-T841dXVcmYmOuLoaGGPl8g5X0F26w/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn btn-accent" id="btn-google-form">2. เปิด Google Form เพื่ออัปโหลดส่งไฟล์ PDF &nearr;</a>
+          </div>
+        </div>
+
+        <!-- Mobile / iPad / PC PDF Save Guide -->
+        <div class="card">
+          <h3 class="card-title" style="font-size:17px;">วิธีบันทึกเป็น PDF ให้ได้ไฟล์สวยชัดบนทุกอุปกรณ์</h3>
+          <p class="card-desc" style="margin-bottom:10px;">เลือกอุปกรณ์ที่นักศึกษากำลังใช้งานอยู่เพื่อดูขั้นตอนสั้นๆ</p>
+
+          <div class="guide-tabs" role="tablist">
+            <button type="button" class="guide-tab active" data-guide="ios">iPhone / iPad (Safari)</button>
+            <button type="button" class="guide-tab" data-guide="android">Android (Chrome)</button>
+            <button type="button" class="guide-tab" data-guide="pc">คอมพิวเตอร์ (PC / Mac)</button>
+          </div>
+
+          <div class="guide-panel active" id="guide-ios">
+            <strong>สำหรับ iPhone และ iPad:</strong>
+            <ol>
+              <li>กดปุ่ม <strong>“1. พิมพ์ / บันทึกใบงานเป็นไฟล์ PDF”</strong> ด้านบน หน้าต่างตัวเลือกการพิมพ์จะเด้งขึ้นมา</li>
+              <li>แตะที่ปุ่ม <strong>แชร์ (ไอคอนกล่องมีลูกศรชี้ขึ้น)</strong> ด้านบน หรือใช้นิ้ว 2 นิ้วกางขยายภาพตัวอย่างหน้ากระดาษ</li>
+              <li>เลือก <strong>“บันทึกไปยังแอปไฟล์ (Save to Files)”</strong> ตั้งชื่อไฟล์ตามที่แนะนำ แล้วกดบันทึก</li>
+              <li>กลับมาแตะปุ่ม <strong>“2. เปิด Google Form”</strong> แล้วเลือกอัปโหลดไฟล์ PDF จากแอปไฟล์ (Files)</li>
+            </ol>
+          </div>
+
+          <div class="guide-panel" id="guide-android">
+            <strong>สำหรับมือถือ / แท็บเล็ต Android:</strong>
+            <ol>
+              <li>กดปุ่ม <strong>“1. พิมพ์ / บันทึกใบงานเป็นไฟล์ PDF”</strong> ด้านบน</li>
+              <li>ที่ช่องเลือกเครื่องพิมพ์ด้านบน เปลี่ยนเป็น <strong>“บันทึกเป็น PDF (Save as PDF)”</strong></li>
+              <li>กดปุ่มกลมไอคอน <strong>PDF</strong> เพื่อบันทึกไฟล์ลงในโฟลเดอร์ Downloads ของเครื่อง</li>
+              <li>กลับมาแตะปุ่ม <strong>“2. เปิด Google Form”</strong> แล้วแนบไฟล์ PDF จากโฟลเดอร์ Downloads ส่งได้ทันที</li>
+            </ol>
+          </div>
+
+          <div class="guide-panel" id="guide-pc">
+            <strong>สำหรับคอมพิวเตอร์ (Windows / Mac):</strong>
+            <ol>
+              <li>กดปุ่ม <strong>“1. พิมพ์ / บันทึกใบงานเป็นไฟล์ PDF”</strong> (หรือกด Ctrl+P / Cmd+P)</li>
+              <li>ที่ช่อง Destination / เครื่องพิมพ์ เลือก <strong>“Save as PDF / บันทึกเป็น PDF”</strong> ขนาดกระดาษ A4</li>
+              <li>กด Save ตั้งชื่อไฟล์ตามที่แนะนำ แล้วคลิกปุ่ม <strong>“2. เปิด Google Form”</strong> เพื่ออัปโหลดส่งงาน</li>
+            </ol>
+          </div>
+
+          <div class="btn-row" style="border-top:1px solid var(--border); padding-top:14px;">
+            <button type="button" class="btn btn-outline" data-goto="4">&larr; ย้อนกลับไปดูแบบทดสอบ</button>
+            <button type="button" class="btn btn-danger-ghost" id="btn-open-reset">ล้างข้อมูลเริ่มทำใหม่</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <div>รายวิชา 713 106 (713106-167) • คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</div>
+      <div>บันทึกข้อมูลในเครื่องอัตโนมัติ</div>
+    </footer>
+  </div>
+
+  <!-- Print-Ready Sheet (A4 Monochrome Academic Format) -->
+  <div id="print-sheet" aria-hidden="true"></div>
+
+  <!-- Print Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-box wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <h3 id="preview-modal-title" style="margin:0; font-size:17px;">ตัวอย่างหน้ากระดาษ A4 ที่จะได้เมื่อบันทึกเป็น PDF</h3>
+        <button type="button" class="btn btn-outline" id="btn-close-preview" style="min-height:36px; padding:4px 12px;">ปิดหน้าต่าง</button>
+      </div>
+      <div id="preview-modal-body" style="border:1px solid #cccccc; padding:16px; background:#ffffff;"></div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button type="button" class="btn btn-outline" id="btn-close-preview-bottom">กลับไปแก้ไข</button>
+        <button type="button" class="btn btn-primary" id="btn-print-from-preview">สั่งพิมพ์ / บันทึกเป็น PDF ทันที</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h3 id="reset-modal-title" style="margin:0 0 8px; font-size:18px;">ยืนยันการล้างข้อมูลใบงาน?</h3>
+      <p style="margin:0 0 16px; color:var(--text-muted); font-size:15px;">ข้อมูลชื่อ รหัสนักศึกษา คำตอบใบงาน และผลคะแนนแบบทดสอบที่บันทึกไว้ในเครื่องนี้จะถูกลบออกทั้งหมด</p>
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="btn btn-outline" id="btn-cancel-reset">ยกเลิก</button>
+        <button type="button" class="btn btn-accent" id="btn-confirm-reset" style="background:var(--danger);">ล้างข้อมูลทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'silpakorn_713106_ch3_v1';
+
+      const MATCH_ITEMS = [
+        {
+          id: 'm1',
+          scenario: '1. สวนมะม่วงต้องการแจ้งเตือนลูกค้าประจำที่เคยซื้อเมื่อปีที่แล้วว่า “รอบเก็บเกี่ยวชุดแรกเปิดจองแล้ว” พร้อมให้กดสั่งซ้ำง่ายๆ ในแชต',
+          answer: 'LINE Official Account',
+          explain: 'LINE Official Account เด่นเรื่องการรักษาฐานลูกค้าเก่า บรอดแคสต์แจ้งฤดูกาลผลผลิต และใช้ริชเมนูรับคำสั่งซื้อซ้ำ (เอกสารบทที่ 3, หน้า 15)'
+        },
+        {
+          id: 'm2',
+          scenario: '2. เกษตรกรรุ่นใหม่ต้องการเข้าถึงคนรุ่นใหม่ให้เห็นความสดของชมพู่เพชรสายรุ้งตอนเก็บจากต้นและขั้นตอนแพ็กส่งภายใน 45 วินาที',
+          answer: 'TikTok / Reels',
+          explain: 'TikTok / Reels เหมาะกับคลิปสั้น 30–60 วินาที เพื่อเข้าถึงผู้บริโภครุ่นใหม่ได้รวดเร็วและโชว์ความสดจริง (เอกสารบทที่ 3, หน้า 15)'
+        },
+        {
+          id: 'm3',
+          scenario: '3. กลุ่มวิสาหกิจชุมชนต้องการสร้างความน่าเชื่อถือ เล่าเรื่องราวสวน แสดงภาพชุดมาตรฐาน GAP รีวิวลูกค้า และไลฟ์สดคุยกับคนซื้อ',
+          answer: 'Facebook Page',
+          explain: 'Facebook Page เด่นด้านการสร้างความน่าเชื่อถือ บอกเล่าเรื่องราวสวน มาตรฐาน GAP ลงภาพชุด รีวิว และไลฟ์สด (เอกสารบทที่ 3, หน้า 14)'
+        },
+        {
+          id: 'm4',
+          scenario: '4. เจ้าของสวนกาแฟต้องการทำคลิปสอนความรู้เชิงลึกเรื่องการคัดสายพันธุ์ การแปรรูปเมล็ด และแนะนำเส้นทางท่องเที่ยวเชิงเกษตรเพื่อสร้างภาพลักษณ์ผู้เชี่ยวชาญ',
+          answer: 'YouTube',
+          explain: 'YouTube เหมาะกับการให้ความรู้เชิงลึก สร้างภาพลักษณ์ผู้เชี่ยวชาญ แนะนำสายพันธุ์ แปรรูป และการท่องเที่ยวเชิงเกษตร (เอกสารบทที่ 3, หน้า 15)'
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          id: 'q1',
+          q: '1. จากเอกสารประกอบการสอน บทที่ 3 สื่อสังคมออนไลน์ช่วยเปลี่ยนบทบาทของเกษตรกรไทยในด้านการตลาดอย่างไรชัดเจนที่สุด?',
+          options: [
+            'เปลี่ยนจากผู้ผลิตที่ต้องพึ่งพาพ่อค้าคนกลางทางเดียว ให้สื่อสารและขายตรงถึงผู้บริโภคได้',
+            'ทำให้เกษตรกรไม่ต้องคำนึงถึงคุณภาพผลผลิตหรือมาตรฐาน GAP อีกต่อไป',
+            'บังคับให้เกษตรกรต้องสื่อสารแบบทางเดียว (One-way) จากหน่วยงานรัฐเท่านั้น',
+            'ยกเลิกการใช้โทรศัพท์มือถือและเปลี่ยนมาใช้คอมพิวเตอร์ตั้งโต๊ะทั้งหมด'
+          ],
+          correct: 0,
+          explain: 'เอกสารบทที่ 3 (หน้า 13–14) ระบุว่าสื่อสังคมออนไลน์เปลี่ยนบทบาทเกษตรกรจากการพึ่งพาพ่อค้าคนกลางทางเดียว ให้สื่อสารและจำหน่ายผลผลิตถึงผู้บริโภคได้โดยตรง พร้อมลดช่องว่างข้อมูล (เมธิกา เมฆฉาย และคณะ, 2568)'
+        },
+        {
+          id: 'q2',
+          q: '2. ตามแบบจำลองการยอมรับเทคโนโลยี (TAM) ของ Davis (1989) ปัจจัยหลัก 2 ประการที่มีผลต่อความตั้งใจใช้งานเทคโนโลยีของเกษตรกรคือข้อใด?',
+          options: [
+            'ราคาสมาร์ทโฟน และความเร็วอินเทอร์เน็ตในตำบล',
+            'การรับรู้ถึงประโยชน์ (Perceived Usefulness) และความง่ายในการใช้งาน (Perceived Ease of Use)',
+            'จำนวนผู้ติดตามบนเพจ และงบประมาณยิงโฆษณาออนไลน์',
+            'อายุของเกษตรกร และขนาดพื้นที่เพาะปลูกต่อไร่'
+          ],
+          correct: 1,
+          explain: 'แบบจำลอง TAM ของ Davis (1989) ระบุว่าความตั้งใจใช้งานขึ้นอยู่กับ Perceived Usefulness และ Perceived Ease of Use (เอกสารบทที่ 3, หน้า 14; อภิญญา เย็นสบาย และคณะ, 2567)'
+        },
+        {
+          id: 'q3',
+          q: '3. ตามทฤษฎีการแพร่กระจายนวัตกรรม (Diffusion of Innovations) ของ Rogers (2003) ปัจจัยใดต่อไปนี้ช่วยให้เกษตรกรยอมรับช่องทางสื่อใหม่ได้เร็วขึ้น?',
+          options: [
+            'ระบบต้องมีความซับซ้อนสูงและต้องเสียค่าสมาชิกทุกเดือน',
+            'มีข้อบังคับให้ใช้งานโดยไม่ให้ทดลองทำก่อน',
+            'มีความได้เปรียบเชิงสัมพัทธ์ สอดคล้องกับวิถีชีวิต ทดลองทำได้ง่าย และเห็นผลลัพธ์จากเกษตรกรต้นแบบ',
+            'ต้องเป็นแพลตฟอร์มต่างประเทศที่ยังไม่มีเกษตรกรในพื้นที่ใช้งาน'
+          ],
+          correct: 2,
+          explain: 'Rogers (2003) ระบุ 5 คุณลักษณะหลัก ได้แก่ ความได้เปรียบเชิงสัมพัทธ์ ความเข้ากันได้ ความซับซ้อนต่ำ ทดลองใช้ได้ และสังเกตผลได้ชัดเจน (เอกสารบทที่ 3, หน้า 14; เมธิกา เมฆฉาย และคณะ, 2568)'
+        },
+        {
+          id: 'q4',
+          q: '4. จากกรณีศึกษาในบทความของเมธิกา เมฆฉาย และคณะ (2568) แบรนด์กาแฟ “อาข่า อาม่า” ใช้กลยุทธ์ใดในการสร้างมูลค่าเพิ่มให้สินค้าสูงกว่าราคาตลาดทั่วไป 2–3 เท่า?',
+          options: [
+            'ลดราคาขายต่ำกว่าต้นทุนเพื่อแย่งส่วนแบ่งตลาด',
+            'นำทุนวัฒนธรรมชนเผ่าอาข่ามาผนวกกับ Storytelling และการตลาดออนไลน์เจาะกลุ่มเฉพาะ (Niche Market)',
+            'ขายผ่านพ่อค้าคนกลางทั้งหมดโดยไม่สร้างแบรนด์ของตนเอง',
+            'เน้นผลิตในปริมาณมากที่สุดโดยไม่สื่อสารเรื่องราวที่มา'
+          ],
+          correct: 1,
+          explain: 'กรณี “อาข่า อาม่า” ใช้ทุนวัฒนธรรมผนวกกลยุทธ์ Storytelling และการตลาดออนไลน์เจาะ Niche Market จนเพิ่มมูลค่าได้ 2–3 เท่า และยอดขายออนไลน์โตเฉลี่ย 20% ต่อปี (เมธิกา เมฆฉาย และคณะ, 2568, น. 48)'
+        },
+        {
+          id: 'q5',
+          q: '5. จากรายงานกรณีศึกษา “ไร่รื่นรมย์” จังหวัดเชียงราย ในวารสารของเมธิกา เมฆฉาย และคณะ (2568) การนำระบบ IoT มาควบคุมความชื้นและน้ำผ่านแอปพลิเคชันส่งผลอย่างไร?',
+          options: [
+            'ต้นทุนการใช้น้ำลดลงร้อยละ 40 (จาก 1,500 เหลือ 900 ลิตร/ไร่) และผลผลิตเพิ่มขึ้นร้อยละ 25',
+            'ต้นทุนน้ำเพิ่มขึ้นร้อยละ 20 แต่ลดเวลาการทำงานลงเล็กน้อย',
+            'ไม่มีผลต่อปริมาณการใช้น้ำแต่ช่วยเพิ่มผู้ติดตามบน TikTok',
+            'ทำให้ผลผลิตลดลงในช่วงปีแรกเพราะเกษตรกรไม่คุ้นเคย'
+          ],
+          correct: 0,
+          explain: 'ไร่รื่นรมย์ใช้ IoT บริหารจัดการน้ำแม่นยำ ทำให้ลดการใช้น้ำจาก 1,500 เหลือ 900 ลิตร/ไร่ (ลดต้นทุนน้ำ 40%) และผลผลิตเพิ่มขึ้น 25% ภายใน 1 ปี (เมธิกา เมฆฉาย และคณะ, 2568, น. 48)'
+        },
+        {
+          id: 'q6',
+          q: '6. หากสวนตาลโตนดต้องการ “รักษาฐานลูกค้าเก่า” แจ้งรอบเคี่ยวน้ำตาลสดใหม่ และให้ลูกค้ากดสั่งซ้ำสะดวกผ่านริชเมนู ควรเลือกแพลตฟอร์มใดเป็นหลัก?',
+          options: [
+            'YouTube',
+            'TikTok',
+            'LINE Official Account',
+            'เว็บไซต์ราชการ'
+          ],
+          correct: 2,
+          explain: 'ตารางเปรียบเทียบแพลตฟอร์มในบทที่ 3 (หน้า 15) ระบุว่า LINE Official Account เด่นด้านการรักษาฐานลูกค้าเก่า บรอดแคสต์แจ้งรอบผลผลิต และรับคำสั่งซื้อซ้ำผ่านริชเมนู'
+        },
+        {
+          id: 'q7',
+          q: '7. จากงานวิจัยเรื่องสื่ออินโฟกราฟิก “จากต้นสู่ปาก อะราบีกาเขาค้อ” (วันฉัตร กันหา และ ภรวลัญช์ มาอยู่, 2567) ผู้วิจัยใช้วิธีใดช่วยให้นักท่องเที่ยวเข้าถึงข้อมูลกิจกรรมได้สะดวกขึ้น?',
+          options: [
+            'แจกคู่มือเล่มหนา 100 หน้าเฉพาะตัวอักษรล้วน',
+            'ใช้สีแยกหมวดหมู่กิจกรรมให้เข้าใจง่าย และเชื่อมโยงข้อมูลเพิ่มเติมผ่าน QR Code',
+            'ส่งข้อมูลผ่านจดหมายไปรษณีย์หลังจบทริป',
+            'งดใช้ภาพถ่ายจริงและใช้เฉพาะตารางสถิติ'
+          ],
+          correct: 1,
+          explain: 'งานวิจัยออกแบบอินโฟกราฟิก 2 ชุด ใช้ความต่างของสีแยกหมวดหมู่กิจกรรม (เขียว ส้ม ฟ้า) และใส่ QR Code ให้สแกนรับข้อมูลเพิ่มเติมได้สะดวก ความพึงพอใจรวมระดับมาก 4.10 (วันฉัตร กันหา และ ภรวลัญช์ มาอยู่, 2567)'
+        },
+        {
+          id: 'q8',
+          q: '8. บทความของรัศมี สีตลวรางค์ และคณะ (2569) อธิบายบทบาทของสื่อสังคมออนไลน์ในการจัดการความรู้ (Knowledge Management) ของเกษตรกรยุคใหม่อย่างไร?',
+          options: [
+            'เปลี่ยนความรู้ฝังลึก (Tacit) ที่เป็นประสบการณ์ส่วนตัว ให้กลายเป็นความรู้ชัดแจ้ง (Explicit) ผ่านภาพ ข้อความ และวิดีโอ',
+            'แทนที่ประสบการณ์จริงในฟาร์มของเกษตรกรทั้งหมดด้วยตำราต่างประเทศ',
+            'จำกัดการสื่อสารให้อยู่เฉพาะแบบแนวดิ่ง (Top-down) จากส่วนกลางลงสู่พื้นที่',
+            'ลดการมีส่วนร่วมของชุมชนนักปฏิบัติ (Community of Practice)'
+          ],
+          correct: 0,
+          explain: 'รัศมี สีตลวรางค์ และคณะ (2569, น. 5) ระบุว่าสื่อสังคมออนไลน์ช่วยเปลี่ยน Tacit Knowledge เป็น Explicit Knowledge และเปลี่ยนการสื่อสารจากแนวดิ่งเป็นแนวราบระหว่างเกษตรกรด้วยกัน'
+        },
+        {
+          id: 'q9',
+          q: '9. จากงานวิจัยการยอมรับการเรียนอิเล็กทรอนิกส์ของนักวิชาการส่งเสริมการเกษตร (n = 223) ของอภิญญา เย็นสบาย และคณะ (2567) ข้อใดตรงกับผลการศึกษาจริง?',
+          options: [
+            'การยอมรับภาพรวมอยู่ในระดับน้อยเพราะไม่คุ้นเคยกับอินเทอร์เน็ต',
+            'ด้านการรับรู้ประโยชน์มีค่าเฉลี่ยสูงสุด (4.42) และการเรียนที่บ้าน/ที่พักได้รับการยอมรับสูงกว่าที่ทำงานอย่างมีนัยสำคัญ',
+            'เพศและอายุส่งผลให้การยอมรับแตกต่างกันอย่างมีนัยสำคัญทางสถิติ',
+            'อุปกรณ์ที่ใช้เรียนมากที่สุดคือโทรศัพท์สมาร์ทโฟนเกินร้อยละ 80'
+          ],
+          correct: 1,
+          explain: 'อภิญญา เย็นสบาย และคณะ (2567, น. 131–134) พบว่าการยอมรับภาพรวมระดับมาก (4.38) โดยรับรู้ประโยชน์สูงสุด (4.42) และกลุ่มที่เรียนที่บ้าน/ที่พัก (4.45) ยอมรับสูงกว่าที่ทำงาน (4.30) อย่างมีนัยสำคัญที่ .01'
+        },
+        {
+          id: 'q10',
+          q: '10. ตามแนวทางในบทที่ 3 (หน้า 15) เมื่อนักศึกษาใช้ Gemini AI ช่วยร่างปฏิทินเนื้อหาและข้อความโฆษณาสินค้าเกษตรเพชรบุรีแล้ว ขั้นตอนสำคัญที่ต้องทำต่อก่อนนำไปเผยแพร่คือข้อใด?',
+          options: [
+            'คัดลอกข้อความจาก AI โพสต์ลงทุกแพลตฟอร์มทันทีโดยไม่ต้องแก้ไข',
+            'ปรับแก้ภาษาให้เป็นธรรมชาติและตรวจสอบให้ตรงกับข้อเท็จจริงของสวน',
+            'เติมคำโฆษณาเกินจริงเพื่อให้ลูกค้ากดสั่งซื้อเร็วขึ้น',
+            'ลบข้อมูลแหล่งที่มาและรายละเอียดผลผลิตออกให้หมด'
+          ],
+          correct: 1,
+          explain: 'เอกสารบทที่ 3 (หน้า 15) เน้นย้ำว่าหลังจากใช้ Gemini AI ช่วยร่างปฏิทินเนื้อหาและข้อความโฆษณาแล้ว ต้องปรับแก้ภาษาให้เป็นธรรมชาติและตรงกับข้อเท็จจริงของสวนเสมอ'
+        }
+      ];
+
+      const defaultState = {
+        step: 1,
+        studentId: '',
+        studentName: '',
+        device: 'มือถือ (iPhone / Android)',
+        cropChoice: '',
+        customCrop: '',
+        matchAnswers: {},
+        matchChecked: false,
+        tamPu: '',
+        tamPeou: '',
+        cal: [
+          { platform: '', format: '', topic: '' },
+          { platform: '', format: '', topic: '' },
+          { platform: '', format: '', topic: '' }
+        ],
+        rewrite: '',
+        risk: '',
+        quizAnswers: {},
+        quizSubmitted: false,
+        quizScore: 0,
+        quizAttempts: 0,
+        quizTimestamp: '',
+        verifyCode: ''
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / private mode errors
+        }
+        updateProgressUI();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      function getActiveCrop() {
+        if (state.cropChoice === 'custom') {
+          return state.customCrop.trim() || 'สินค้าเกษตรบ้านเกิด (ยังไม่ระบุชื่อ)';
+        }
+        return state.cropChoice || 'ยังไม่ได้เลือกสินค้า';
+      }
+
+      function formatThaiDateTime(dateObj) {
+        const d = dateObj || new Date();
+        const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        const day = d.getDate();
+        const month = months[d.getMonth()];
+        const yearBE = d.getFullYear() + 543;
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return day + ' ' + month + ' ' + yearBE + ' เวลา ' + hh + ':' + mm + ' น.';
+      }
+
+      function generateVerifyCode(studentId, score, timestamp) {
+        const seed = (studentId || '000000000') + '|' + score + '|' + (timestamp || '') + '|713106CH3';
+        let h = 2166136261;
+        for (let i = 0; i < seed.length; i++) {
+          h ^= seed.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        const hex = (h >>> 0).toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
+        const sTag = String(score).padStart(2, '0');
+        return '713-' + hex + '-S' + sTag;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Navigation
+      function goToStep(stepNum) {
+        state.step = stepNum;
+        saveState();
+        document.querySelectorAll('.step-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'step-' + stepNum);
+        });
+        document.querySelectorAll('.step-btn').forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.dataset.step) === stepNum);
+        });
+        if (stepNum === 3) {
+          syncCropLabels();
+        }
+        if (stepNum === 5) {
+          renderReadiness();
+          buildPrintSheet();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function syncCropLabels() {
+        const label = getActiveCrop();
+        const mainLbl = document.getElementById('active-crop-label');
+        if (mainLbl) mainLbl.textContent = label;
+        document.querySelectorAll('.crop-inline').forEach(function (el) {
+          el.textContent = label === 'ยังไม่ได้เลือกสินค้า' ? 'สินค้าเกษตรที่เลือก' : label;
+        });
+      }
+
+      // Render Matching Activity
+      function renderMatching() {
+        const wrap = document.getElementById('matching-container');
+        wrap.innerHTML = MATCH_ITEMS.map(function (item) {
+          const val = state.matchAnswers[item.id] || '';
+          const fbClass = state.matchChecked ? (val === item.answer ? 'ok' : 'err') : '';
+          const fbText = state.matchChecked
+            ? (val === item.answer ? 'ถูกต้อง: ' + item.explain : 'ยังไม่ตรง (เฉลย: ' + item.answer + ') — ' + item.explain)
+            : '';
+          return (
+            '<div class="match-row">' +
+              '<div class="match-scenario">' + escapeHtml(item.scenario) + '</div>' +
+              '<select data-match-id="' + item.id + '">' +
+                '<option value="">-- เลือกแพลตฟอร์มที่เหมาะสมที่สุด --</option>' +
+                '<option value="Facebook Page"' + (val === 'Facebook Page' ? ' selected' : '') + '>Facebook Page</option>' +
+                '<option value="LINE Official Account"' + (val === 'LINE Official Account' ? ' selected' : '') + '>LINE Official Account</option>' +
+                '<option value="TikTok / Reels"' + (val === 'TikTok / Reels' ? ' selected' : '') + '>TikTok / Reels</option>' +
+                '<option value="YouTube"' + (val === 'YouTube' ? ' selected' : '') + '>YouTube</option>' +
+              '</select>' +
+              '<div class="match-feedback ' + fbClass + '">' + escapeHtml(fbText) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        wrap.querySelectorAll('select[data-match-id]').forEach(function (sel) {
+          sel.addEventListener('change', function () {
+            state.matchAnswers[sel.dataset.matchId] = sel.value;
+            state.matchChecked = false;
+            saveState();
+            renderMatching();
+          });
+        });
+
+        const sumEl = document.getElementById('match-summary');
+        if (state.matchChecked) {
+          let correct = 0;
+          MATCH_ITEMS.forEach(function (item) {
+            if (state.matchAnswers[item.id] === item.answer) correct++;
+          });
+          sumEl.textContent = 'ผลอุ่นเครื่อง: ถูก ' + correct + ' / ' + MATCH_ITEMS.length + ' ข้อ';
+        } else {
+          sumEl.textContent = '';
+        }
+      }
+
+      // Render Quiz
+      function renderQuiz() {
+        const wrap = document.getElementById('quiz-container');
+        wrap.innerHTML = QUIZ_QUESTIONS.map(function (qObj) {
+          const chosen = state.quizAnswers[qObj.id];
+          const optsHtml = qObj.options.map(function (optText, idx) {
+            let cls = 'quiz-opt';
+            if (state.quizSubmitted) {
+              if (idx === qObj.correct) cls += ' correct';
+              else if (chosen === idx && idx !== qObj.correct) cls += ' wrong';
+            } else if (chosen === idx) {
+              cls += ' selected';
+            }
+            const disabledAttr = state.quizSubmitted ? ' disabled' : '';
+            const checkedAttr = chosen === idx ? ' checked' : '';
+            return (
+              '<label class="' + cls + '">' +
+                '<input type="radio" name="' + qObj.id + '" value="' + idx + '"' + checkedAttr + disabledAttr + ' />' +
+                '<span>' + escapeHtml(optText) + '</span>' +
+              '</label>'
+            );
+          }).join('');
+
+          const explainCls = state.quizSubmitted ? 'quiz-explain show' : 'quiz-explain';
+          return (
+            '<div class="quiz-item">' +
+              '<div class="quiz-q">' + escapeHtml(qObj.q) + '</div>' +
+              optsHtml +
+              '<div class="' + explainCls + '"><strong>คำอธิบาย:</strong> ' + escapeHtml(qObj.explain) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        wrap.querySelectorAll('input[type="radio"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            state.quizAnswers[radio.name] = Number(radio.value);
+            saveState();
+            renderQuiz();
+          });
+        });
+
+        const banner = document.getElementById('quiz-score-banner');
+        const retryBtn = document.getElementById('btn-retry-quiz');
+        const submitBtn = document.getElementById('btn-submit-quiz');
+
+        if (state.quizSubmitted) {
+          const pts = (state.quizScore * 0.5).toFixed(1);
+          document.getElementById('quiz-score-text').textContent = state.quizScore + ' / 10 ข้อ (' + pts + ' / 5.0 คะแนน)';
+          document.getElementById('quiz-score-meta').textContent = 'ตรวจเมื่อ ' + state.quizTimestamp + ' • ทำครั้งที่ ' + state.quizAttempts;
+          document.getElementById('quiz-verify-code').textContent = state.verifyCode;
+          banner.classList.add('show');
+          retryBtn.style.display = 'inline-flex';
+          submitBtn.textContent = 'ตรวจคะแนนเรียบร้อยแล้ว';
+        } else {
+          banner.classList.remove('show');
+          retryBtn.style.display = 'none';
+          submitBtn.textContent = 'ตรวจคะแนนแบบทดสอบ';
+        }
+      }
+
+      // Check Completion Status
+      function getCompletionChecks() {
+        const step1Ok = state.studentId.trim().length >= 5 && state.studentName.trim().length >= 3 && (state.cropChoice && (state.cropChoice !== 'custom' || state.customCrop.trim().length >= 2));
+        const matchAnswered = Object.keys(state.matchAnswers).filter(function (k) { return !!state.matchAnswers[k]; }).length;
+        const step2Ok = matchAnswered === MATCH_ITEMS.length;
+        const calFilled = state.cal.filter(function (c) { return c.platform && c.topic.trim().length >= 3; }).length;
+        const step3Ok = state.tamPu.trim().length >= 10 && state.tamPeou.trim().length >= 10 && calFilled === 3 && state.rewrite.trim().length >= 10 && state.risk.trim().length >= 8;
+        const step4Ok = state.quizSubmitted === true;
+        return { step1Ok: step1Ok, step2Ok: step2Ok, step3Ok: step3Ok, step4Ok: step4Ok, calFilled: calFilled, matchAnswered: matchAnswered };
+      }
+
+      function updateProgressUI() {
+        const c = getCompletionChecks();
+        let score = 0;
+        if (c.step1Ok) score += 20;
+        if (c.step2Ok) score += 20;
+        if (c.step3Ok) score += 30;
+        if (c.step4Ok) score += 30;
+
+        document.getElementById('progress-fill').style.width = score + '%';
+        document.getElementById('progress-label').textContent = 'ความคืบหน้า ' + score + '%';
+
+        const doneMap = { 1: c.step1Ok, 2: c.step2Ok, 3: c.step3Ok, 4: c.step4Ok, 5: score === 100 };
+        document.querySelectorAll('.step-btn').forEach(function (btn) {
+          const s = Number(btn.dataset.step);
+          btn.classList.toggle('done', !!doneMap[s]);
+        });
+      }
+
+      function renderReadiness() {
+        const c = getCompletionChecks();
+        const items = [
+          { label: '1. ข้อมูลผู้เรียน (รหัสนักศึกษา ชื่อ–สกุล และสินค้าเกษตร)', ok: c.step1Ok, step: 1 },
+          { label: '2. มินิกิจกรรมจับคู่แพลตฟอร์ม (' + c.matchAnswered + '/4 ข้อ)', ok: c.step2Ok, step: 2 },
+          { label: '3. ใบงานคิดวิเคราะห์ครบ 3 ข้อ (TAM + ปฏิทิน 3 วัน + เกลาภาษา)', ok: c.step3Ok, step: 3 },
+          { label: '4. แบบทดสอบวัดความเข้าใจ 10 ข้อ (' + (c.step4Ok ? state.quizScore + '/10 ข้อ' : 'ยังไม่กดตรวจ') + ')', ok: c.step4Ok, step: 4 }
+        ];
+
+        const listEl = document.getElementById('readiness-list');
+        listEl.innerHTML = items.map(function (it) {
+          return (
+            '<div class="checklist-item">' +
+              '<span>' + escapeHtml(it.label) + '</span>' +
+              '<button type="button" class="status-pill ' + (it.ok ? 'ok' : 'pending') + '" data-jump="' + it.step + '" style="border:none; cursor:pointer; font-family:inherit;">' +
+                (it.ok ? 'ครบแล้ว' : 'ไปทำให้ครบ') +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('button[data-jump]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            goToStep(Number(btn.dataset.jump));
+          });
+        });
+
+        const safeId = (state.studentId.trim() || 'รหัสนักศึกษา').replace(/[^0-9A-Za-zก-๙_-]/g, '');
+        document.getElementById('suggested-filename').textContent = '713106_บทที่3_' + safeId + '.pdf';
+      }
+
+      // Build Print Sheet HTML
+      function buildPrintSheet() {
+        const nowStr = formatThaiDateTime(new Date());
+        const crop = getActiveCrop();
+        let matchCorrect = 0;
+        MATCH_ITEMS.forEach(function (m) {
+          if (state.matchAnswers[m.id] === m.answer) matchCorrect++;
+        });
+        const quizPts = state.quizSubmitted ? (state.quizScore * 0.5).toFixed(1) : 'ยังไม่ส่งตรวจ';
+        const vCode = state.verifyCode || 'ยังไม่ตรวจแบบทดสอบ';
+
+        const quizCells = QUIZ_QUESTIONS.map(function (qObj, idx) {
+          const ans = state.quizAnswers[qObj.id];
+          const letters = ['ก', 'ข', 'ค', 'ง'];
+          const mark = ans === undefined ? '-' : (ans === qObj.correct ? letters[ans] + ' (ถูก)' : letters[ans] + ' (ผิด)');
+          return '<div class="ps-quiz-cell">ข้อ ' + (idx + 1) + ': ' + mark + '</div>';
+        }).join('');
+
+        const html =
+          '<div class="ps-doc">' +
+            '<div class="ps-header">' +
+              '<div>' +
+                '<div class="ps-title">ใบงานเรียนรู้ด้วยตนเอง บทที่ 3 การสื่อสารทางอินเทอร์เน็ตเพื่อการตลาดสินค้าเกษตร</div>' +
+                '<div class="ps-sub">รายวิชา 713 106 (713106-167) คอมพิวเตอร์และเทคโนโลยีสารสนเทศเพื่อการสื่อสารทางการเกษตร | กลุ่มเรียน 1101 | ภาคเรียนที่ 2/2569</div>' +
+                '<div class="ps-sub">สาขาวิชาส่งเสริมการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี</div>' +
+              '</div>' +
+              '<div style="text-align:right; font-size:12px; white-space:nowrap;">' +
+                '<strong>งานเดี่ยว (CLO2)</strong><br/>กำหนดส่ง: 29 ธ.ค. 69 (12.00 น.)' +
+              '</div>' +
+            '</div>' +
+
+            '<table class="ps-meta-table">' +
+              '<tr>' +
+                '<td style="width:28%;"><strong>รหัสนักศึกษา:</strong> ' + escapeHtml(state.studentId || '-') + '</td>' +
+                '<td style="width:44%;"><strong>ชื่อ–สกุล:</strong> ' + escapeHtml(state.studentName || '-') + '</td>' +
+                '<td style="width:28%;"><strong>อุปกรณ์:</strong> ' + escapeHtml(state.device || '-') + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td colspan="2"><strong>สินค้าเกษตรที่เลือกวิเคราะห์:</strong> ' + escapeHtml(crop) + '</td>' +
+                '<td><strong>วันที่จัดพิมพ์:</strong> ' + escapeHtml(nowStr) + '</td>' +
+              '</tr>' +
+            '</table>' +
+
+            '<div class="ps-sec">' +
+              '<div class="ps-sec-title">ส่วนที่ 1: ผลแบบทดสอบวัดความเข้าใจ บทที่ 3 (เต็ม 5 คะแนน) และกิจกรรมอุ่นเครื่อง</div>' +
+              '<table class="ps-meta-table" style="margin-bottom:4px;">' +
+                '<tr>' +
+                  '<td><strong>คะแนนแบบทดสอบ:</strong> ' + (state.quizSubmitted ? state.quizScore + ' / 10 ข้อ (' + quizPts + ' / 5.0 คะแนน)' : 'ยังไม่กดตรวจคะแนน') + '</td>' +
+                  '<td><strong>ทำครั้งที่:</strong> ' + (state.quizAttempts || 0) + '</td>' +
+                  '<td><strong>กิจกรรมจับคู่แพลตฟอร์ม:</strong> ' + matchCorrect + ' / 4 ข้อ</td>' +
+                  '<td><strong>รหัสยืนยัน:</strong> <code>' + escapeHtml(vCode) + '</code></td>' +
+                '</tr>' +
+              '</table>' +
+              '<div class="ps-quiz-grid">' + quizCells + '</div>' +
+            '</div>' +
+
+            '<div class="ps-sec">' +
+              '<div class="ps-sec-title">ส่วนที่ 2: ใบงานคิดวิเคราะห์ด้วยตนเอง (เต็ม 5 คะแนน)</div>' +
+              '<div style="font-weight:700; font-size:13.5px; margin-bottom:3px;">ข้อ 1. แนวทางส่งเสริมเกษตรกรตามแบบจำลอง TAM (Davis, 1989)</div>' +
+              '<div class="ps-answer-box"><strong>1.1 การรับรู้ประโยชน์ (Perceived Usefulness):</strong> ' + escapeHtml(state.tamPu || '(ยังไม่ได้กรอก)') + '\n' +
+              '<strong>1.2 การรับรู้ความง่าย (Perceived Ease of Use):</strong> ' + escapeHtml(state.tamPeou || '(ยังไม่ได้กรอก)') + '</div>' +
+            '</div>' +
+
+            '<div class="ps-sec">' +
+              '<div style="font-weight:700; font-size:13.5px; margin-bottom:3px;">ข้อ 2. ปฏิทินเนื้อหา 3 วัน (Content Calendar) สำหรับ ' + escapeHtml(crop) + '</div>' +
+              '<table class="ps-cal-table">' +
+                '<thead><tr><th style="width:12%;">วัน</th><th style="width:22%;">แพลตฟอร์ม</th><th style="width:24%;">รูปแบบสื่อ</th><th>แก่นเรื่องที่จะสื่อสาร</th></tr></thead>' +
+                '<tbody>' +
+                  state.cal.map(function (row, idx) {
+                    return '<tr>' +
+                      '<td>วันที่ ' + (idx + 1) + '</td>' +
+                      '<td>' + escapeHtml(row.platform || '-') + '</td>' +
+                      '<td>' + escapeHtml(row.format || '-') + '</td>' +
+                      '<td>' + escapeHtml(row.topic || '-') + '</td>' +
+                    '</tr>';
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+
+            '<div class="ps-sec">' +
+              '<div style="font-weight:700; font-size:13.5px; margin-bottom:3px;">ข้อ 3. การเกลาภาษาโฆษณาให้เป็นธรรมชาติ และข้อควรระวังในการสื่อสารการตลาดเกษตรออนไลน์</div>' +
+              '<div class="ps-answer-box"><strong>3.1 ข้อความโพสต์ขายฉบับปรับแก้:</strong> ' + escapeHtml(state.rewrite || '(ยังไม่ได้กรอก)') + '\n' +
+              '<strong>3.2 ข้อจำกัด/ความเสี่ยงและวิธีป้องกัน:</strong> ' + escapeHtml(state.risk || '(ยังไม่ได้กรอก)') + '</div>' +
+            '</div>' +
+
+            '<div class="ps-grade-box">' +
+              '<div><strong>สำหรับผู้สอนประเมินผล:</strong> แบบทดสอบ ______ / 5 &nbsp;|&nbsp; ใบงานวิเคราะห์ ______ / 5 &nbsp;|&nbsp; <strong>รวมสุทธิ ______ / 10 คะแนน</strong></div>' +
+              '<div>ลงชื่อผู้ตรวจ ______________________</div>' +
+            '</div>' +
+
+            '<div class="ps-ref">' +
+              '<strong>แหล่งอ้างอิงหลักประจำใบงาน (APA 7th):</strong> ' +
+              'พิสิษฐ์ สุวรรณแพทย์, และ กตญ มหาชนะวงศ์ สุวรรณแพทย์. (2569). เอกสารประกอบการสอน รายวิชา 713 106 (บทที่ 3, น. 13–15). มหาวิทยาลัยศิลปากร. | ' +
+              'เมธิกา เมฆฉาย, วิทยาธร ท่อแก้ว, และ กวิทธิ์ ศรีสัมฤทธิ์. (2568). สื่อสังคมออนไลน์กับการส่งเสริมการเกษตร 4.0. วารสารศิลปการจัดการ, 9(4), 41–55. | ' +
+              'รัศมี สีตลวรางค์, วิทยาธร ท่อแก้ว, และ กานต์ บุญศิริ. (2569). การใช้สื่อดิจิทัลและสื่อสังคมออนไลน์เพื่อเสริมสร้างความรู้ด้านการผลิตปศุสัตว์ของเกษตรกรยุคใหม่. วารสารคุณภาพชีวิตกับกฎหมาย, 22(1), e286898. | ' +
+              'วันฉัตร กันหา, และ ภรวลัญช์ มาอยู่. (2567). การสื่อความหมายการท่องเที่ยวเชิงกาแฟอย่างสร้างสรรค์ผ่านการออกแบบสื่ออินโฟกราฟิก. วารสารวิชาการเครือข่ายบัณฑิตศึกษามหาวิทยาลัยราชภัฏภาคเหนือ, 14(3), 37–51. | ' +
+              'อภิญญา เย็นสบาย, สุพัตรา ศรีสุวรรณ, และ ปรีดา สามงามยา. (2567). การยอมรับการเรียนอิเล็กทรอนิกส์ด้านการวินิจฉัยศัตรูพืชระดับพื้นที่ของนักวิชาการส่งเสริมการเกษตร. น. 120–138.' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('print-sheet').innerHTML = html;
+        return html;
+      }
+
+      // Copy text helper with fallback
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('คัดลอกชื่อไฟล์แล้ว: ' + text);
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('คัดลอกชื่อไฟล์แล้ว: ' + text);
+        } catch (e) {
+          showToast('กรุณาคัดลอกชื่อไฟล์ด้วยตนเอง');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Hydrate inputs from state
+      function hydrateUI() {
+        document.getElementById('student-id').value = state.studentId;
+        document.getElementById('student-name').value = state.studentName;
+        document.getElementById('custom-crop-input').value = state.customCrop;
+        document.getElementById('custom-crop-wrap').style.display = state.cropChoice === 'custom' ? 'block' : 'none';
+
+        document.querySelectorAll('#device-choices .choice-card').forEach(function (btn) {
+          btn.classList.toggle('selected', btn.dataset.device === state.device);
+        });
+        document.querySelectorAll('#crop-choices .choice-card').forEach(function (btn) {
+          btn.classList.toggle('selected', btn.dataset.crop === state.cropChoice);
+        });
+
+        document.getElementById('ws-tam-pu').value = state.tamPu;
+        document.getElementById('ws-tam-peou').value = state.tamPeou;
+        document.getElementById('ws-rewrite').value = state.rewrite;
+        document.getElementById('ws-risk').value = state.risk;
+
+        for (let i = 0; i < 3; i++) {
+          const idx = i + 1;
+          document.getElementById('cal-p' + idx).value = state.cal[i].platform || '';
+          document.getElementById('cal-f' + idx).value = state.cal[i].format || '';
+          document.getElementById('cal-t' + idx).value = state.cal[i].topic || '';
+        }
+
+        updateCounters();
+        syncCropLabels();
+        renderMatching();
+        renderQuiz();
+        renderReadiness();
+        updateProgressUI();
+        goToStep(state.step || 1);
+      }
+
+      function updateCounters() {
+        document.getElementById('cnt-tam-pu').textContent = state.tamPu.length + ' ตัวอักษร';
+        document.getElementById('cnt-tam-peou').textContent = state.tamPeou.length + ' ตัวอักษร';
+        document.getElementById('cnt-rewrite').textContent = state.rewrite.length + ' ตัวอักษร';
+        document.getElementById('cnt-risk').textContent = state.risk.length + ' ตัวอักษร';
+      }
+
+      // Bind Events
+      document.querySelectorAll('.step-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToStep(Number(btn.dataset.step));
+        });
+      });
+
+      document.querySelectorAll('button[data-goto]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToStep(Number(btn.dataset.goto));
+        });
+      });
+
+      document.querySelectorAll('.evidence-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = btn.closest('.evidence-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      document.getElementById('student-id').addEventListener('input', function (e) {
+        state.studentId = e.target.value;
+        if (state.quizSubmitted) {
+          state.verifyCode = generateVerifyCode(state.studentId, state.quizScore, state.quizTimestamp);
+        }
+        saveState();
+      });
+
+      document.getElementById('student-name').addEventListener('input', function (e) {
+        state.studentName = e.target.value;
+        saveState();
+      });
+
+      document.querySelectorAll('#device-choices .choice-card').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.device = btn.dataset.device;
+          document.querySelectorAll('#device-choices .choice-card').forEach(function (b) {
+            b.classList.toggle('selected', b === btn);
+          });
+          saveState();
+        });
+      });
+
+      document.querySelectorAll('#crop-choices .choice-card').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.cropChoice = btn.dataset.crop;
+          document.querySelectorAll('#crop-choices .choice-card').forEach(function (b) {
+            b.classList.toggle('selected', b === btn);
+          });
+          document.getElementById('custom-crop-wrap').style.display = state.cropChoice === 'custom' ? 'block' : 'none';
+          syncCropLabels();
+          saveState();
+        });
+      });
+
+      document.getElementById('custom-crop-input').addEventListener('input', function (e) {
+        state.customCrop = e.target.value;
+        syncCropLabels();
+        saveState();
+      });
+
+      document.getElementById('btn-check-match').addEventListener('click', function () {
+        const answered = Object.keys(state.matchAnswers).filter(function (k) { return !!state.matchAnswers[k]; }).length;
+        if (answered < MATCH_ITEMS.length) {
+          showToast('เลือกคำตอบให้ครบทั้ง 4 สถานการณ์ก่อนนะครับ');
+          return;
+        }
+        state.matchChecked = true;
+        saveState();
+        renderMatching();
+        showToast('ตรวจคำตอบมินิกิจกรรมเรียบร้อย');
+      });
+
+      ['ws-tam-pu', 'ws-tam-peou', 'ws-rewrite', 'ws-risk'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function (e) {
+          if (id === 'ws-tam-pu') state.tamPu = e.target.value;
+          if (id === 'ws-tam-peou') state.tamPeou = e.target.value;
+          if (id === 'ws-rewrite') state.rewrite = e.target.value;
+          if (id === 'ws-risk') state.risk = e.target.value;
+          updateCounters();
+          saveState();
+        });
+      });
+
+      for (let i = 0; i < 3; i++) {
+        (function (idx) {
+          const n = idx + 1;
+          document.getElementById('cal-p' + n).addEventListener('change', function (e) {
+            state.cal[idx].platform = e.target.value;
+            saveState();
+          });
+          document.getElementById('cal-f' + n).addEventListener('input', function (e) {
+            state.cal[idx].format = e.target.value;
+            saveState();
+          });
+          document.getElementById('cal-t' + n).addEventListener('input', function (e) {
+            state.cal[idx].topic = e.target.value;
+            saveState();
+          });
+        })(i);
+      }
+
+      document.getElementById('btn-submit-quiz').addEventListener('click', function () {
+        if (state.quizSubmitted) {
+          showToast('ตรวจคะแนนแล้ว สามารถกด “ทำแบบทดสอบใหม่อีกรอบ” ได้หากต้องการทบทวน');
+          return;
+        }
+        const unanswered = QUIZ_QUESTIONS.filter(function (q) { return state.quizAnswers[q.id] === undefined; });
+        if (unanswered.length > 0) {
+          showToast('ยังตอบไม่ครบ เหลืออีก ' + unanswered.length + ' ข้อครับ');
+          return;
+        }
+        let score = 0;
+        QUIZ_QUESTIONS.forEach(function (q) {
+          if (state.quizAnswers[q.id] === q.correct) score++;
+        });
+        state.quizScore = score;
+        state.quizSubmitted = true;
+        state.quizAttempts = (state.quizAttempts || 0) + 1;
+        state.quizTimestamp = formatThaiDateTime(new Date());
+        state.verifyCode = generateVerifyCode(state.studentId, state.quizScore, state.quizTimestamp);
+        saveState();
+        renderQuiz();
+        showToast('ตรวจคะแนนเรียบร้อย ได้ ' + score + '/10 ข้อ (' + (score * 0.5).toFixed(1) + '/5 คะแนน)');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-retry-quiz').addEventListener('click', function () {
+        state.quizSubmitted = false;
+        state.quizAnswers = {};
+        saveState();
+        renderQuiz();
+        showToast('รีเซ็ตข้อสอบแล้ว เริ่มทำรอบใหม่ได้เลย');
+      });
+
+      document.getElementById('btn-copy-filename').addEventListener('click', function () {
+        copyText(document.getElementById('suggested-filename').textContent);
+      });
+
+      document.getElementById('btn-print-pdf').addEventListener('click', function () {
+        buildPrintSheet();
+        window.print();
+      });
+
+      document.getElementById('btn-preview-print').addEventListener('click', function () {
+        const html = buildPrintSheet();
+        document.getElementById('preview-modal-body').innerHTML = html;
+        document.getElementById('preview-modal').classList.add('open');
+      });
+
+      function closePreview() {
+        document.getElementById('preview-modal').classList.remove('open');
+      }
+      document.getElementById('btn-close-preview').addEventListener('click', closePreview);
+      document.getElementById('btn-close-preview-bottom').addEventListener('click', closePreview);
+      document.getElementById('btn-print-from-preview').addEventListener('click', function () {
+        closePreview();
+        buildPrintSheet();
+        setTimeout(function () { window.print(); }, 120);
+      });
+
+      // Device guide tabs
+      document.querySelectorAll('.guide-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.dataset.guide;
+          document.querySelectorAll('.guide-tab').forEach(function (t) {
+            t.classList.toggle('active', t === tab);
+          });
+          document.querySelectorAll('.guide-panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === 'guide-' + target);
+          });
+        });
+      });
+
+      // Reset modal
+      document.getElementById('btn-open-reset').addEventListener('click', function () {
+        document.getElementById('reset-modal').classList.add('open');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', function () {
+        document.getElementById('reset-modal').classList.remove('open');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', function () {
+        state = JSON.parse(JSON.stringify(defaultState));
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        document.getElementById('reset-modal').classList.remove('open');
+        hydrateUI();
+        showToast('ล้างข้อมูลเรียบร้อยแล้ว');
+      });
+
+      // Beforeprint hook for Ctrl+P / Safari Share->Print
+      window.addEventListener('beforeprint', function () {
+        buildPrintSheet();
+      });
+
+      // Auto-select device guide tab based on user agent
+      (function detectGuideTab() {
+        const ua = navigator.userAgent || '';
+        let g = 'pc';
+        if (/iPhone|iPad|iPod/i.test(ua)) g = 'ios';
+        else if (/Android/i.test(ua)) g = 'android';
+        document.querySelectorAll('.guide-tab').forEach(function (t) {
+          t.classList.toggle('active', t.dataset.guide === g);
+        });
+        document.querySelectorAll('.guide-panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'guide-' + g);
+        });
+      })();
+
+      hydrateUI();
+    })();
+  </script>
+</body>
+</html>
